@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), "Segoe UI", sans-serif;
+  --font-display: var(--font-poppins), "Segoe UI", sans-serif;
+  --color-navy-950: #06122b;
+  --color-navy-900: #0a1c44;
+  --color-navy-800: #12306b;
+  --color-navy-700: #1c4ea3;
+  --color-gold-100: #fbf3dc;
+  --color-gold-200: #f8e7b0;
+  --color-gold-300: #f0d48a;
+  --color-gold-400: #e4be4a;
+  --color-gold-500: #c8960c;
+  --color-gold-800: #6d5010;
+  --color-crimson: #9e1b2e;
+  --color-ivory: #f4f0e6;
+  --color-paper: #fbfaf7;
+  --color-ink: #12203a;
+  --color-line: #e4dcc8;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  text-rendering: optimizeLegibility;
+}
+
+.font-display {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: #e4be4a;
+  color: #06122b;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  animation: rise 400ms ease-out both;
+}
+
+.rise-2 {
+  animation-delay: 70ms;
+}
+
+.rise-3 {
+  animation-delay: 140ms;
+}
+
+.rise-4 {
+  animation-delay: 210ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
