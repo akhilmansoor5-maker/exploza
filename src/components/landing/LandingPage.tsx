@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, BedDouble, Car, ChevronDown, Languages, Plane, UtensilsCrossed } from "lucide-react";
 import { FAQS, INCLUDED, ITINERARY, WHY } from "@/lib/content";
+import { sitePath } from "@/lib/paths";
 import { inr } from "@/lib/format";
 import { OFFICE, paymentSplit } from "@/lib/pricing";
 import { earlyBirdTaken, useAppState } from "@/lib/store";
@@ -27,7 +28,7 @@ export function LandingPage() {
     <>
       <section className="relative min-h-dvh overflow-hidden bg-navy-950 text-white">
         <Image
-          src="/images/guangzhou-river.jpg"
+          src={sitePath("/images/guangzhou-river.jpg")}
           alt="Guangzhou at night, with Canton Tower beside the Pearl River."
           fill
           priority
@@ -137,7 +138,7 @@ export function LandingPage() {
           </div>
           <figure className="border border-gold-500/50 bg-navy-950 p-3 shadow-[0_20px_50px_rgba(6,18,43,0.18)]">
             <Image
-              src="/brand/announcement.jpg"
+              src={sitePath("/brand/announcement.jpg")}
               alt="Exploza announcement poster for Canton Fair 2027, The Business Discovery Journey, with the early bird price and the Manjeri office address."
               width={900}
               height={1200}
@@ -172,7 +173,7 @@ export function LandingPage() {
 
       <figure className="relative h-80 overflow-hidden sm:h-[28rem]">
         <Image
-          src="/images/handshake.jpg"
+          src={sitePath("/images/handshake.jpg")}
           alt="Two people closing a business handshake."
           fill
           sizes="100vw"
@@ -391,21 +392,21 @@ const CITIES = [
   {
     city: "Hong Kong",
     role: "Day 1 · Arrival",
-    image: "/images/hong-kong.jpg",
+    image: sitePath("/images/hong-kong.jpg"),
     alt: "Victoria Harbour and the Hong Kong skyline at dusk, where the group lands.",
     copy: "Airport pickup and a four-star night, so Guangzhou starts after sleep rather than after a terminal.",
   },
   {
     city: "Guangzhou",
     role: "Days 2–4 · The fair",
-    image: "/images/canton-tower.jpg",
+    image: sitePath("/images/canton-tower.jpg"),
     alt: "Canton Tower in Guangzhou, lit gold against the night.",
     copy: "The Pazhou complex, supplier meetings with a translator, the trade districts, and an evening on the Pearl River.",
   },
   {
     city: "Shenzhen",
     role: "Day 5 · The context",
-    image: "/images/shenzhen-night.jpg",
+    image: sitePath("/images/shenzhen-night.jpg"),
     alt: "The Shenzhen skyline at night, last city before departure.",
     copy: "The technology district and commercial hubs, then breakfast, checkout, and the airport transfer home.",
   },
