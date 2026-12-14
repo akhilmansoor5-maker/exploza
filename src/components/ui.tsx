@@ -2,7 +2,7 @@ import type { BookingStatus } from "@/lib/types";
 import { statusLabel } from "@/lib/format";
 
 export const goldButtonClass =
-  "inline-flex min-h-11 items-center justify-center gap-2 bg-gold-400 px-5 text-[0.95rem] font-semibold text-navy-950 transition duration-200 hover:bg-gold-300 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400 disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex min-h-11 items-center justify-center gap-2 bg-navy-900 px-5 text-[0.95rem] font-semibold text-white transition duration-200 hover:bg-navy-800 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-900 disabled:cursor-not-allowed disabled:opacity-50";
 
 export const navyButtonClass =
   "inline-flex min-h-11 items-center justify-center gap-2 bg-navy-900 px-5 text-[0.95rem] font-semibold text-white transition duration-200 hover:bg-navy-800 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-900 disabled:cursor-not-allowed disabled:opacity-50";

@@ -41,7 +41,7 @@ export function SuccessDesk() {
     <div className="mx-auto grid max-w-6xl gap-8 px-5 py-12 sm:px-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
       <section>
         <p className="inline-flex bg-crimson px-3 py-1 text-xs font-bold tracking-[0.18em] text-white uppercase">Demo payment</p>
-        <div className="mt-6 flex h-14 w-14 items-center justify-center bg-gold-400 text-navy-950">
+        <div className="mt-6 flex h-14 w-14 items-center justify-center bg-navy-900 text-white">
           <Check aria-hidden="true" />
         </div>
         <h1 className="mt-5 font-display text-6xl leading-none text-navy-950">Seat held</h1>

@@ -72,8 +72,8 @@ export function LandingPage() {
                 </a>
               </div>
             </div>
-            <aside className="overflow-hidden border border-gold-400/50 bg-white/90 shadow-[0_20px_50px_rgba(26,43,69,0.12)] backdrop-blur" aria-label="Early bird price">
-              <p className="bg-gold-400 px-4 py-2 text-center text-[0.68rem] font-bold tracking-[0.16em] text-navy-950 uppercase">
+            <aside className="overflow-hidden border border-line bg-white/90 shadow-[0_20px_50px_rgba(26,43,69,0.12)] backdrop-blur" aria-label="Early bird price">
+              <p className="bg-navy-900 px-4 py-2 text-center text-[0.68rem] font-bold tracking-[0.16em] text-white uppercase">
                 Early bird · first {limit}
               </p>
               <div className="px-5 py-5">
@@ -149,17 +149,6 @@ export function LandingPage() {
         </div>
       </section>
 
-      <section className="bg-mist py-10 md:py-12">
-        <div className="mx-auto grid max-w-6xl gap-4 px-5 sm:px-8 md:grid-cols-2">
-          <figure className="relative aspect-[16/10] overflow-hidden">
-            <Image src={sitePath("/images/fair-hall.jpg")} alt="Bright Canton Fair exhibition hall aisles." fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
-          </figure>
-          <figure className="relative aspect-[16/10] overflow-hidden">
-            <Image src={sitePath("/images/pearl-cruise.jpg")} alt="Daytime Pearl River cruise with city skyline." fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
-          </figure>
-        </div>
-      </section>
-
       <section id="why" className="scroll-mt-24 py-14 md:py-16">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <p className="text-[0.7rem] font-semibold tracking-[0.22em] text-gold-800 uppercase">Why attend</p>
@@ -178,18 +167,23 @@ export function LandingPage() {
         </div>
       </section>
 
-      <figure className="relative h-56 overflow-hidden sm:h-72">
-        <Image
-          src={sitePath("/images/business-handshake.jpg")}
-          alt="Business partners shaking hands at a trade fair."
-          fill
-          sizes="100vw"
-          className="object-cover object-center"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-paper/90 via-paper/45 to-transparent" />
-        <figcaption className="absolute inset-0 mx-auto flex max-w-6xl items-end px-5 pb-7 sm:px-8 sm:pb-9">
-          <p className="max-w-xl text-2xl font-medium text-navy-950 italic sm:text-3xl">Your gateway to global business.</p>
-        </figcaption>
+      <figure className="bg-mist py-8 sm:py-10">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <div className="relative overflow-hidden">
+            <Image
+              src={`${sitePath("/images/business-handshake.jpg")}?v=2`}
+              alt="Business partners shaking hands at a trade fair."
+              width={1280}
+              height={720}
+              sizes="(min-width: 1024px) 1152px, 100vw"
+              className="h-auto w-full"
+            />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-mist/55 via-transparent to-transparent" />
+            <figcaption className="absolute inset-x-0 bottom-0 px-5 pb-5 sm:px-8 sm:pb-7">
+              <p className="max-w-xl text-2xl font-medium text-navy-950 italic sm:text-3xl">Your gateway to global business.</p>
+            </figcaption>
+          </div>
+        </div>
       </figure>
 
       <section id="included" className="scroll-mt-24 py-14 md:py-16">
@@ -273,8 +267,8 @@ export function LandingPage() {
           </p>
 
           <div className="mt-8 grid gap-4 lg:grid-cols-2">
-            <article className="overflow-hidden border border-gold-400/40 bg-gold-100">
-              <p className="bg-gold-400 px-5 py-2.5 text-[0.68rem] font-bold tracking-[0.16em] text-navy-950 uppercase">
+            <article className="overflow-hidden border border-line bg-mist">
+              <p className="bg-navy-900 px-5 py-2.5 text-[0.68rem] font-bold tracking-[0.16em] text-white uppercase">
                 Early bird · {limit} only
               </p>
               <div className="px-5 py-6">
