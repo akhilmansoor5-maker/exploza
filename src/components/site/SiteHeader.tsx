@@ -9,8 +9,7 @@ import { goldButtonClass } from "@/components/ui";
 import { sitePath } from "@/lib/paths";
 
 const LINKS = [
-  { hash: "#journey", label: "The journey" },
-  { hash: "#why", label: "Why attend" },
+  { hash: "#journey", label: "Journey" },
   { hash: "#included", label: "Included" },
   { hash: "#itinerary", label: "Itinerary" },
   { hash: "#pricing", label: "Pricing" },
@@ -44,17 +43,21 @@ export function SiteHeader() {
   const solid = !home || scrolled || open;
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-40 transition-colors duration-200 ${solid ? "bg-navy-950/95 backdrop-blur" : "bg-transparent"}`}>
+    <header
+      className={`fixed inset-x-0 top-0 z-40 transition-all duration-200 ${
+        solid ? "border-b border-line/80 bg-paper/90 shadow-[0_8px_30px_rgba(26,43,69,0.06)] backdrop-blur-md" : "bg-transparent"
+      }`}
+    >
       <div className="mx-auto flex h-[4.5rem] max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
         <Link href="/" aria-label="Exploza home" className="rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-400">
-          <Logo />
+          <Logo tone="dark" />
         </Link>
         <nav className="hidden items-center gap-6 lg:flex" aria-label="Page">
           {LINKS.map((link) => (
             <a
               key={link.hash}
               href={home ? link.hash : sitePath(`/${link.hash}`)}
-              className="text-sm text-white/80 transition-colors hover:text-gold-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-300"
+              className="text-sm font-medium text-navy-800/75 transition-colors hover:text-navy-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-400"
             >
               {link.label}
             </a>
@@ -67,7 +70,7 @@ export function SiteHeader() {
           </Link>
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center text-white lg:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-300"
+            className="inline-flex h-11 w-11 items-center justify-center text-navy-900 lg:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400"
             aria-expanded={open}
             aria-controls="mobile-nav"
             onClick={() => setOpen((value) => !value)}
@@ -78,14 +81,14 @@ export function SiteHeader() {
         </div>
       </div>
       {open ? (
-        <nav id="mobile-nav" aria-label="Mobile" className="fixed inset-0 top-[4.5rem] z-50 overflow-y-auto bg-navy-950 px-6 py-8 lg:hidden">
+        <nav id="mobile-nav" aria-label="Mobile" className="fixed inset-0 top-[4.5rem] z-50 overflow-y-auto bg-paper px-6 py-8 lg:hidden">
           <ul className="space-y-2">
             {LINKS.map((link) => (
               <li key={link.hash}>
                 <a
                   href={home ? link.hash : sitePath(`/${link.hash}`)}
                   onClick={() => setOpen(false)}
-                  className="flex min-h-12 items-center border-b border-white/10 font-display text-3xl text-white"
+                  className="flex min-h-12 items-center border-b border-line font-display text-3xl text-navy-950"
                 >
                   {link.label}
                 </a>

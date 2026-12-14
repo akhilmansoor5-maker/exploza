@@ -745,7 +745,7 @@ function SettingsPanel({ state }: { state: AppState }) {
             <input id="set-email" type="email" className={fieldClass} value={email} onChange={(event) => setEmail(event.target.value)} />
           </div>
         </div>
-        <p className="mt-3 text-sm leading-6 text-ink/65">The Manjeri address on the public site stays as printed on the announcement. Phone and email, once saved, appear beside it.</p>
+        <p className="mt-3 text-sm leading-6 text-ink/65">The Manjeri address stays on the public site. Phone and email, once saved, appear beside it.</p>
         <button type="submit" className={`${goldButtonClass} mt-5`}>Save rules</button>
         {message ? <p role="status" className="mt-3 text-sm text-navy-800">{message}</p> : null}
       </form>
