@@ -1,19 +1,17 @@
 import { quote } from "@/lib/pricing";
 import type { AppState, Booking, Settings } from "@/lib/types";
 
-export const STORAGE_KEY = "exploza-canton-2027-v1";
+export const STORAGE_KEY = "exploza-canton-2027-v2";
 export const STORE_EVENT = "exploza-store";
 export const ADMIN_PASSWORD = "canton2027";
 export const PARTNER_PASSWORD = "demo2027";
 
 export const DEFAULT_SETTINGS: Settings = {
-  earlyBirdPrice: 130000,
-  regularPrice: 150000,
+  packagePrice: 150000,
   gstRate: 0.05,
-  advanceRate: 0.3,
-  earlyBirdLimit: 6,
-  phone: "",
-  email: "",
+  advanceAmount: 30000,
+  phone: "+91 95448 84654",
+  email: "info@explozatravels.com",
 };
 
 function at(daysAgo: number, hour = 10) {
@@ -38,15 +36,12 @@ function booking(
   > &
     Partial<Pick<Booking, "couponCode" | "influencerId" | "advancePaid" | "paidAt">>,
 ): Booking {
-  const price =
-    partial.packageTier === "early-bird"
-      ? DEFAULT_SETTINGS.earlyBirdPrice
-      : DEFAULT_SETTINGS.regularPrice;
+  const price = DEFAULT_SETTINGS.packagePrice;
   const priced = quote(
     price,
     partial.travellers,
     DEFAULT_SETTINGS.gstRate,
-    DEFAULT_SETTINGS.advanceRate,
+    DEFAULT_SETTINGS.advanceAmount,
   );
   const paid =
     partial.advancePaid ??
@@ -72,7 +67,7 @@ function booking(
 
 export function createSeed(): AppState {
   return {
-    version: 1,
+    version: 2,
     settings: { ...DEFAULT_SETTINGS },
     activeReferral: null,
     clicks: [
@@ -120,7 +115,7 @@ export function createSeed(): AppState {
         phone: "9000000011",
         city: "Kochi",
         travellers: 2,
-        packageTier: "early-bird",
+        packageTier: "standard",
         couponCode: "AKHIL10",
         influencerId: "inf-akhil",
         status: "advance-paid",
@@ -133,7 +128,7 @@ export function createSeed(): AppState {
         phone: "9000000012",
         city: "Manjeri",
         travellers: 1,
-        packageTier: "early-bird",
+        packageTier: "standard",
         couponCode: "AKHIL10",
         influencerId: "inf-akhil",
         status: "confirmed",
@@ -146,7 +141,7 @@ export function createSeed(): AppState {
         phone: "9000000013",
         city: "Kozhikode",
         travellers: 1,
-        packageTier: "early-bird",
+        packageTier: "standard",
         couponCode: "AKHIL10",
         influencerId: "inf-akhil",
         status: "enquiry",
@@ -159,7 +154,7 @@ export function createSeed(): AppState {
         phone: "9000000014",
         city: "Thrissur",
         travellers: 2,
-        packageTier: "regular",
+        packageTier: "standard",
         couponCode: "AKHIL10",
         influencerId: "inf-akhil",
         status: "advance-paid",
@@ -172,7 +167,7 @@ export function createSeed(): AppState {
         phone: "9000000015",
         city: "Malappuram",
         travellers: 1,
-        packageTier: "regular",
+        packageTier: "standard",
         couponCode: "AKHIL10",
         influencerId: "inf-akhil",
         status: "cancelled",
@@ -186,7 +181,7 @@ export function createSeed(): AppState {
         phone: "9000000021",
         city: "Ahmedabad",
         travellers: 1,
-        packageTier: "early-bird",
+        packageTier: "standard",
         couponCode: "PRIYA15",
         influencerId: "inf-priya",
         status: "advance-paid",
@@ -199,7 +194,7 @@ export function createSeed(): AppState {
         phone: "9000000022",
         city: "Surat",
         travellers: 2,
-        packageTier: "regular",
+        packageTier: "standard",
         couponCode: "PRIYA15",
         influencerId: "inf-priya",
         status: "enquiry",
@@ -212,7 +207,7 @@ export function createSeed(): AppState {
         phone: "9000000023",
         city: "Kolkata",
         travellers: 1,
-        packageTier: "early-bird",
+        packageTier: "standard",
         couponCode: "PRIYA15",
         influencerId: "inf-priya",
         status: "confirmed",
@@ -225,7 +220,7 @@ export function createSeed(): AppState {
         phone: "9000000031",
         city: "Delhi",
         travellers: 3,
-        packageTier: "regular",
+        packageTier: "standard",
         couponCode: "ROHAN20",
         influencerId: "inf-rohan",
         status: "advance-paid",
@@ -238,7 +233,7 @@ export function createSeed(): AppState {
         phone: "9000000032",
         city: "Jaipur",
         travellers: 1,
-        packageTier: "regular",
+        packageTier: "standard",
         couponCode: "ROHAN20",
         influencerId: "inf-rohan",
         status: "confirmed",
@@ -251,7 +246,7 @@ export function createSeed(): AppState {
         phone: "9000000033",
         city: "Chandigarh",
         travellers: 2,
-        packageTier: "regular",
+        packageTier: "standard",
         couponCode: "ROHAN20",
         influencerId: "inf-rohan",
         status: "enquiry",
@@ -264,7 +259,7 @@ export function createSeed(): AppState {
         phone: "9000000041",
         city: "Mumbai",
         travellers: 2,
-        packageTier: "regular",
+        packageTier: "standard",
         status: "advance-paid",
         createdAt: at(11, 9),
       }),
@@ -275,7 +270,7 @@ export function createSeed(): AppState {
         phone: "9000000042",
         city: "Ludhiana",
         travellers: 4,
-        packageTier: "regular",
+        packageTier: "standard",
         status: "confirmed",
         createdAt: at(25, 15),
       }),

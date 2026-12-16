@@ -3,23 +3,23 @@
 @theme {
   --font-sans: var(--font-inter), "Segoe UI", sans-serif;
   --font-display: var(--font-poppins), "Segoe UI", sans-serif;
-  --color-navy-950: #1a2b45;
-  --color-navy-900: #24385a;
-  --color-navy-800: #31507a;
-  --color-navy-700: #4a6fa3;
-  --color-gold-100: #eaf2f9;
-  --color-gold-200: #d5e6f4;
-  --color-gold-300: #9fc0df;
-  --color-gold-400: #4a7eb5;
-  --color-gold-500: #31507a;
-  --color-gold-800: #24385a;
-  --color-crimson: #c44556;
-  --color-ivory: #eef4f9;
-  --color-paper: #f7f9fc;
-  --color-ink: #1c2a3f;
-  --color-line: #d5e0eb;
-  --color-mist: #e8f0f7;
-  --color-sky: #cfe3f5;
+  --color-navy-950: #06122b;
+  --color-navy-900: #0a1c44;
+  --color-navy-800: #12306b;
+  --color-navy-700: #1c4ea3;
+  --color-gold-100: #fbf3dc;
+  --color-gold-200: #f8e7b0;
+  --color-gold-300: #f0d48a;
+  --color-gold-400: #e4be4a;
+  --color-gold-500: #c8960c;
+  --color-gold-800: #6d5010;
+  --color-crimson: #9e1b2e;
+  --color-ivory: #f4f0e6;
+  --color-paper: #fbfaf7;
+  --color-ink: #12203a;
+  --color-line: #e4dcc8;
+  --color-mist: #eef2f8;
+  --color-sky: #d7e3f4;
 }
 
 html {
@@ -28,10 +28,7 @@ html {
 
 body {
   font-family: var(--font-sans);
-  background:
-    radial-gradient(ellipse 80% 50% at 100% -10%, rgba(207, 227, 245, 0.75), transparent 55%),
-    radial-gradient(ellipse 60% 40% at 0% 20%, rgba(232, 240, 247, 0.9), transparent 50%),
-    var(--color-paper);
+  background: var(--color-paper);
   color: var(--color-ink);
   text-rendering: optimizeLegibility;
 }
@@ -42,8 +39,8 @@ body {
 }
 
 ::selection {
-  background: #cfe3f5;
-  color: #1a2b45;
+  background: #e4be4a;
+  color: #06122b;
 }
 
 @keyframes rise {

@@ -14,7 +14,6 @@ export interface Quote {
   gstRate: number;
   gstAmount: number;
   total: number;
-  advanceRate: number;
   advanceAmount: number;
   balance: number;
 }
@@ -23,13 +22,13 @@ export function quote(
   pricePerPerson: number,
   travellers: number,
   gstRate: number,
-  advanceRate: number,
+  advanceAmount: number,
 ): Quote {
   const subtotal = pricePerPerson * travellers;
   const gstAmount = Math.round(subtotal * gstRate);
   const total = subtotal + gstAmount;
-  const advanceAmount = Math.round(total * advanceRate);
-  const balance = total - advanceAmount;
+  const advance = Math.min(advanceAmount, total);
+  const balance = total - advance;
   return {
     pricePerPerson,
     travellers,
@@ -37,16 +36,7 @@ export function quote(
     gstRate,
     gstAmount,
     total,
-    advanceRate,
-    advanceAmount,
+    advanceAmount: advance,
     balance,
   };
-}
-
-export function paymentSplit(advanceRate: number) {
-  const advance = Math.round(advanceRate * 100);
-  if (advance === 30) return [30, 40, 30];
-  const rest = Math.max(0, 100 - advance);
-  const second = Math.round(rest / 2);
-  return [advance, second, rest - second];
 }

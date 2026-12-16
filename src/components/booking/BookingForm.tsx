@@ -7,14 +7,7 @@ import { QuoteTable } from "@/components/booking/QuoteTable";
 import { fieldClass, goldButtonClass } from "@/components/ui";
 import { inr, packageLabel } from "@/lib/format";
 import { quote } from "@/lib/pricing";
-import {
-  createBooking,
-  currentTier,
-  earlyBirdTaken,
-  normalizeCode,
-  priceFor,
-  useAppState,
-} from "@/lib/store";
+import { createBooking, normalizeCode, priceFor, useAppState } from "@/lib/store";
 import type { Booking } from "@/lib/types";
 
 type Field = "fullName" | "email" | "phone" | "city" | "travellers";
@@ -45,18 +38,16 @@ export function BookingForm() {
   }, [state, prefilled]);
 
   const travellers = Math.max(1, Number(form.travellers) || 1);
-  const tier = state ? currentTier(state) : "early-bird";
-  const price = state ? priceFor(state, tier) : 130000;
+  const price = state ? priceFor(state) : 150000;
   const gstRate = state?.settings.gstRate ?? 0.05;
-  const advanceRate = state?.settings.advanceRate ?? 0.3;
-  const preview = quote(price, travellers, gstRate, advanceRate);
+  const advanceAmount = state?.settings.advanceAmount ?? 30000;
+  const preview = quote(price, travellers, gstRate, advanceAmount);
   const previewBooking = {
     ...preview,
-    packageTier: tier,
+    packageTier: "standard" as const,
     advancePaid: false,
     status: "enquiry" as const,
   };
-  const left = state ? Math.max(0, state.settings.earlyBirdLimit - earlyBirdTaken(state)) : null;
   const matched = state?.influencers.find((item) => item.couponCode === normalizeCode(form.couponCode));
 
   function set<K extends keyof typeof form>(key: K, value: string) {
@@ -104,7 +95,7 @@ export function BookingForm() {
         <p className="text-xs font-semibold tracking-[0.18em] text-gold-800 uppercase">Seat request</p>
         <h1 className="mt-3 font-display text-5xl leading-none text-navy-950">Book your seat</h1>
         <p className="mt-4 max-w-xl text-base leading-7 text-ink/75">
-          This holds a place in the presentation book. The price is confirmed on the next screen, before the demo advance.
+          Hold a business seat for Canton Fair 2027. The next screen collects the fixed demo advance after you accept the refund terms.
         </p>
         {Object.keys(errors).length > 0 ? (
           <div id="form-errors" role="alert" className="mt-6 border border-crimson/30 bg-[#fdf6f6] px-4 py-3 text-sm text-crimson">
@@ -135,7 +126,7 @@ export function BookingForm() {
               ))}
             </select>
             <p id="travellers-help" className="mt-1 text-sm text-ink/60">
-              Price is per traveller. One form holds one early-bird place.
+              Package price is per traveller. The advance is a fixed ₹30,000 for every booking.
             </p>
             {errors.travellers ? <p id="travellers-error" className="mt-1 text-sm text-crimson">{errors.travellers}</p> : null}
           </div>
@@ -160,24 +151,20 @@ export function BookingForm() {
           </div>
         </div>
         <button type="submit" className={`${goldButtonClass} mt-8`} disabled={submitting || !ready}>
-          {submitting ? "Saving the seat…" : "Continue to demo checkout"}
+          {submitting ? "Saving the seat…" : "Continue to terms & payment"}
         </button>
       </form>
       <aside className="h-fit border border-line bg-ivory px-5 py-6 lg:sticky lg:top-28">
         <p className="text-xs font-semibold tracking-[0.16em] text-gold-800 uppercase">This quote</p>
-        <h2 className="mt-2 font-display text-3xl text-navy-950">{packageLabel(tier)}</h2>
+        <h2 className="mt-2 font-display text-3xl text-navy-950">{packageLabel()}</h2>
         <p className="mt-2 text-sm leading-6 text-ink/70">
-          {left === null
-            ? "Reading the early-bird book…"
-            : left > 0
-              ? `${left} early ${left === 1 ? "place" : "places"} still open. This form would take one.`
-              : "Early bird is full. This form is quoted at the regular price."}
+          One business package for every traveller. Advance is the same fixed amount for everybody.
         </p>
         <div className="mt-4">
           <QuoteTable booking={previewAsBooking(previewBooking)} />
         </div>
         <p className="mt-4 text-sm leading-6 text-ink/65">
-          Advance shown: {inr(preview.advanceAmount)}. The next step labels the transaction as a demo payment.
+          Fixed advance: {inr(preview.advanceAmount)}. Demo payment only — nothing is charged.
         </p>
         <Link href="/#pricing" className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-navy-800 underline-offset-4 hover:underline">
           Read the price again

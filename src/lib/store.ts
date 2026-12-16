@@ -16,7 +16,6 @@ import type {
   BookingStatus,
   Influencer,
   InfluencerInput,
-  PackageTier,
   Settings,
 } from "@/lib/types";
 
@@ -30,7 +29,7 @@ function isState(value: unknown): value is AppState {
   if (!value || typeof value !== "object") return false;
   const state = value as AppState;
   return (
-    state.version === 1 &&
+    state.version === 2 &&
     Array.isArray(state.bookings) &&
     Array.isArray(state.influencers) &&
     Array.isArray(state.clicks) &&
@@ -98,18 +97,8 @@ export function useAppState() {
   return { state, ready: state !== null, commit };
 }
 
-export function earlyBirdTaken(state: AppState) {
-  return state.bookings.filter(
-    (booking) => booking.packageTier === "early-bird" && booking.status !== "cancelled",
-  ).length;
-}
-
-export function currentTier(state: AppState): PackageTier {
-  return earlyBirdTaken(state) < state.settings.earlyBirdLimit ? "early-bird" : "regular";
-}
-
-export function priceFor(state: AppState, tier: PackageTier) {
-  return tier === "early-bird" ? state.settings.earlyBirdPrice : state.settings.regularPrice;
+export function priceFor(state: AppState) {
+  return state.settings.packagePrice;
 }
 
 export function normalizeCode(value: string) {
@@ -158,8 +147,12 @@ export function createBooking(input: BookingInput): Booking {
   const influencer = code
     ? state.influencers.find((item) => item.couponCode === code)
     : undefined;
-  const tier = currentTier(state);
-  const priced = quote(priceFor(state, tier), input.travellers, state.settings.gstRate, state.settings.advanceRate);
+  const priced = quote(
+    priceFor(state),
+    input.travellers,
+    state.settings.gstRate,
+    state.settings.advanceAmount,
+  );
   const booking: Booking = {
     id: createBookingId(),
     fullName: input.fullName.trim(),
@@ -169,7 +162,7 @@ export function createBooking(input: BookingInput): Booking {
     travellers: input.travellers,
     couponCode: code || null,
     influencerId: influencer?.id ?? null,
-    packageTier: tier,
+    packageTier: "standard",
     pricePerPerson: priced.pricePerPerson,
     subtotal: priced.subtotal,
     gstRate: priced.gstRate,

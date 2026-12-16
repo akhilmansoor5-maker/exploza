@@ -25,8 +25,8 @@ export function formatPhone(digits: string) {
   return digits;
 }
 
-export function packageLabel(tier: "early-bird" | "regular") {
-  return tier === "early-bird" ? "Early bird" : "Regular";
+export function packageLabel(_tier?: string) {
+  return "Business package";
 }
 
 export function statusLabel(status: string) {

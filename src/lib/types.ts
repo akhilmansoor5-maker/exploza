@@ -1,4 +1,4 @@
-export type PackageTier = "early-bird" | "regular";
+export type PackageTier = "standard";
 
 export type BookingStatus =
   | "enquiry"
@@ -8,11 +8,9 @@ export type BookingStatus =
   | "cancelled";
 
 export interface Settings {
-  earlyBirdPrice: number;
-  regularPrice: number;
+  packagePrice: number;
   gstRate: number;
-  advanceRate: number;
-  earlyBirdLimit: number;
+  advanceAmount: number;
   phone: string;
   email: string;
 }
@@ -59,7 +57,7 @@ export interface ClickStat {
 }
 
 export interface AppState {
-  version: 1;
+  version: 2;
   settings: Settings;
   influencers: Influencer[];
   bookings: Booking[];

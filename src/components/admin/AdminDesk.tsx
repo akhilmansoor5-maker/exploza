@@ -23,7 +23,6 @@ import { formatDate, formatPercent, formatPhone, inr, packageLabel, statusLabel 
 import { ADMIN_PASSWORD, PARTNER_PASSWORD } from "@/lib/seed";
 import {
   addInfluencer,
-  earlyBirdTaken,
   influencerStats,
   referralLabel,
   referralLink,
@@ -186,7 +185,6 @@ function summarize(state: AppState) {
 
 function Overview({ state, onOpen }: { state: AppState; onOpen: (id: string) => void }) {
   const stats = summarize(state);
-  const left = Math.max(0, state.settings.earlyBirdLimit - earlyBirdTaken(state));
   const recent = [...state.bookings].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 5);
   return (
     <div>
@@ -195,7 +193,7 @@ function Overview({ state, onOpen }: { state: AppState; onOpen: (id: string) => 
         <StatCard label="Total enquiries" value={String(stats.enquiries)} hint="Submitted, advance not yet recorded." />
         <StatCard label="Revenue collected" value={inr(stats.collected)} hint="Demo advances, excluding cancellations." />
         <StatCard label="Pending payments" value={inr(stats.pending)} hint="Balances on advances and confirmed seats." />
-        <StatCard label="Total influencers" value={String(state.influencers.length)} hint={`${left} early ${left === 1 ? "place" : "places"} still open.`} />
+        <StatCard label="Total influencers" value={String(state.influencers.length)} hint={`Fixed advance ${inr(state.settings.advanceAmount)} for every booking.`} />
       </div>
       <section className="mt-8">
         <h2 className="font-display text-3xl text-navy-950">Latest seats</h2>
@@ -220,7 +218,6 @@ function Overview({ state, onOpen }: { state: AppState; onOpen: (id: string) => 
 function Bookings({ state, selectedId, onSelect }: { state: AppState; selectedId: string | null; onSelect: (id: string | null) => void }) {
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("all");
-  const [tier, setTier] = useState("all");
   const [source, setSource] = useState("all");
   const [sort, setSort] = useState<{ key: "createdAt" | "fullName" | "status"; dir: "asc" | "desc" }>({ key: "createdAt", dir: "desc" });
 
@@ -230,7 +227,6 @@ function Bookings({ state, selectedId, onSelect }: { state: AppState; selectedId
       const haystack = [booking.id, booking.fullName, booking.phone, booking.city, booking.email].join(" ").toLowerCase();
       if (needle && !haystack.includes(needle)) return false;
       if (status !== "all" && booking.status !== status) return false;
-      if (tier !== "all" && booking.packageTier !== tier) return false;
       if (source === "direct" && (booking.influencerId || booking.couponCode)) return false;
       if (source === "unmatched" && (booking.influencerId || !booking.couponCode)) return false;
       if (source.startsWith("inf:") && booking.influencerId !== source.slice(4)) return false;
@@ -241,7 +237,7 @@ function Bookings({ state, selectedId, onSelect }: { state: AppState; selectedId
       return sort.dir === "asc" ? result : -result;
     });
     return filtered;
-  }, [query, source, state.bookings, status, tier, sort]);
+  }, [query, source, state.bookings, status, sort]);
 
   function toggle(key: typeof sort.key) {
     setSort((current) => current.key === key ? { key, dir: current.dir === "asc" ? "desc" : "asc" } : { key, dir: "asc" });
@@ -249,14 +245,13 @@ function Bookings({ state, selectedId, onSelect }: { state: AppState; selectedId
 
   return (
     <div>
-      <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_auto_auto_auto]">
+      <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_auto_auto]">
         <div className="relative">
           <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-ink/40" aria-hidden="true" />
           <label htmlFor="booking-search" className="sr-only">Search bookings</label>
           <input id="booking-search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search name, phone, city, or ID" className={`${fieldClass} mt-0 pl-9`} />
         </div>
         <Select label="Status" value={status} onChange={setStatus} options={[["all", "All statuses"], ["enquiry", "Enquiry"], ["advance-paid", "Advance paid"], ["confirmed", "Confirmed"], ["completed", "Completed"], ["cancelled", "Cancelled"]]} />
-        <Select label="Package" value={tier} onChange={setTier} options={[["all", "All packages"], ["early-bird", "Early bird"], ["regular", "Regular"]]} />
         <Select
           label="Referral source"
           value={source}
@@ -434,7 +429,7 @@ function BookingDialog({ booking, state, onClose }: { booking: Booking; state: A
             ))}
           </select>
           <p className="mt-2 text-sm leading-6 text-ink/65">
-            Moving a seat to advance paid, confirmed, or completed records a demo advance if one is not already there. Cancelling an early-bird booking frees that early place.
+            Moving a seat to advance paid, confirmed, or completed records a demo advance if one is not already there. The advance amount is the fixed setting used for every booking.
           </p>
           <button type="submit" className={`${goldButtonClass} mt-4`}>Save status</button>
           {saved ? <p role="status" className="mt-3 text-sm font-semibold text-navy-800">Status saved in this browser.</p> : null}
@@ -685,22 +680,18 @@ function Reports({ state }: { state: AppState }) {
 }
 
 function SettingsPanel({ state }: { state: AppState }) {
-  const [early, setEarly] = useState(String(state.settings.earlyBirdPrice));
-  const [regular, setRegular] = useState(String(state.settings.regularPrice));
+  const [packagePrice, setPackagePrice] = useState(String(state.settings.packagePrice));
   const [gst, setGst] = useState(String(Math.round(state.settings.gstRate * 100)));
-  const [advance, setAdvance] = useState(String(Math.round(state.settings.advanceRate * 100)));
-  const [limit, setLimit] = useState(String(state.settings.earlyBirdLimit));
+  const [advance, setAdvance] = useState(String(state.settings.advanceAmount));
   const [phone, setPhone] = useState(state.settings.phone);
   const [email, setEmail] = useState(state.settings.email);
   const [message, setMessage] = useState("");
   const [confirming, setConfirming] = useState(false);
 
   useEffect(() => {
-    setEarly(String(state.settings.earlyBirdPrice));
-    setRegular(String(state.settings.regularPrice));
+    setPackagePrice(String(state.settings.packagePrice));
     setGst(String(Math.round(state.settings.gstRate * 100)));
-    setAdvance(String(Math.round(state.settings.advanceRate * 100)));
-    setLimit(String(state.settings.earlyBirdLimit));
+    setAdvance(String(state.settings.advanceAmount));
     setPhone(state.settings.phone);
     setEmail(state.settings.email);
   }, [state.settings]);
@@ -712,18 +703,17 @@ function SettingsPanel({ state }: { state: AppState }) {
         onSubmit={(event) => {
           event.preventDefault();
           const next: CommercialSettings = {
-            earlyBirdPrice: Number(early),
-            regularPrice: Number(regular),
+            packagePrice: Number(packagePrice),
             gstRate: Number(gst) / 100,
-            advanceRate: Number(advance) / 100,
-            earlyBirdLimit: Number(limit),
+            advanceAmount: Number(advance),
             phone: phone.trim(),
             email: email.trim(),
           };
-          if (!(next.earlyBirdPrice > 0) || !(next.regularPrice > 0)) return setMessage("Prices need to be greater than zero.");
+          if (!(next.packagePrice > 0)) return setMessage("Package price needs to be greater than zero.");
           if (!(next.gstRate >= 0 && next.gstRate <= 0.28)) return setMessage("GST should be between 0 and 28%.");
-          if (!(next.advanceRate >= 0.1 && next.advanceRate <= 0.9)) return setMessage("The advance should be between 10% and 90%.");
-          if (!Number.isInteger(next.earlyBirdLimit) || next.earlyBirdLimit < 1) return setMessage("The early-bird limit should be a whole number.");
+          if (!(next.advanceAmount >= 1000 && next.advanceAmount <= next.packagePrice)) {
+            return setMessage("Advance should be a fixed amount between ₹1,000 and the package price.");
+          }
           if (next.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(next.email)) return setMessage("The desk email does not look valid.");
           saveSettings(next);
           setMessage("Saved. New bookings use these figures. Seats already quoted keep their original price.");
@@ -731,11 +721,9 @@ function SettingsPanel({ state }: { state: AppState }) {
       >
         <h2 className="font-display text-3xl text-navy-950">Commercial rules</h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
-          <NumberField id="set-early" label="Early bird price (₹)" value={early} onChange={setEarly} />
-          <NumberField id="set-regular" label="Regular price (₹)" value={regular} onChange={setRegular} />
+          <NumberField id="set-package" label="Package price (₹)" value={packagePrice} onChange={setPackagePrice} />
           <NumberField id="set-gst" label="GST %" value={gst} onChange={setGst} />
-          <NumberField id="set-advance" label="Advance %" value={advance} onChange={setAdvance} />
-          <NumberField id="set-limit" label="Early bird bookings" value={limit} onChange={setLimit} />
+          <NumberField id="set-advance" label="Fixed advance (₹)" value={advance} onChange={setAdvance} />
           <div>
             <label htmlFor="set-phone" className="text-sm font-semibold">Desk phone</label>
             <input id="set-phone" className={fieldClass} value={phone} onChange={(event) => setPhone(event.target.value)} />
@@ -745,7 +733,9 @@ function SettingsPanel({ state }: { state: AppState }) {
             <input id="set-email" type="email" className={fieldClass} value={email} onChange={(event) => setEmail(event.target.value)} />
           </div>
         </div>
-        <p className="mt-3 text-sm leading-6 text-ink/65">The Manjeri address stays on the public site. Phone and email, once saved, appear beside it.</p>
+        <p className="mt-3 text-sm leading-6 text-ink/65">
+          The advance is the same fixed amount for every booking. The Manjeri address stays on the public site. Phone and email, once saved, appear beside it.
+        </p>
         <button type="submit" className={`${goldButtonClass} mt-5`}>Save rules</button>
         {message ? <p role="status" className="mt-3 text-sm text-navy-800">{message}</p> : null}
       </form>
